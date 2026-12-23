@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
 
 # ---- deps stage: install production dependencies only ----------------------
-FROM node:22-alpine AS deps
+# Runs on the build host's own platform, so multi-arch builds need no emulation.
+# Safe only while production dependencies are pure JS (no native addons).
+FROM --platform=$BUILDPLATFORM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev

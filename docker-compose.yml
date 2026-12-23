@@ -11,9 +11,9 @@ networks:
 
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    # Built and published by .github/workflows/docker-publish.yml. Set
+    # GHOSTLINE_TAG to pin a specific version instead of tracking `latest`.
+    image: ghcr.io/benjonesva/ghostline:${GHOSTLINE_TAG:-latest}
     init: true
     networks:
       - npm_shared

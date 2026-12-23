@@ -76,6 +76,22 @@ cp .env.example .env   # edit as needed
 docker compose up -d
 ```
 
+This pulls the prebuilt image (amd64 and arm64) from
+`ghcr.io/benjonesva/ghostline`; nothing is built locally. To update to the
+latest version:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+To run your own changes instead, build over the same tag before starting:
+
+```bash
+docker build -t ghcr.io/benjonesva/ghostline:latest .
+docker compose up -d
+```
+
 In NPM, point the proxy host at `app:3000` (the Docker service/DNS name, not
 an IP or `localhost`) — this only resolves for containers on `npm_shared`.
 
@@ -93,6 +109,7 @@ Set via `.env` (see `.env.example`):
 
 | Variable | Default | Description |
 |---|---|---|
+| `GHOSTLINE_TAG` | `latest` | Image tag Docker Compose runs; set a published tag to pin a version |
 | `PORT` | `3000` | Port the server listens on |
 | `NODE_ENV` | `production` | Node environment |
 | `ALLOWED_ORIGIN` | *(none)* | Exact origin allowed for Socket.io CORS in production |
@@ -119,6 +136,8 @@ coturn/
   turnserver.conf.template  TURN config template for NAT-traversal fallback, rendered at container start
   render-config.sh          Substitutes TURN_SECRET/TURN_REALM into the template before launching turnserver
 Dockerfile              Multi-stage build (deps -> runtime), runs as non-root `node` user
+.github/workflows/
+  docker-publish.yml       Builds the image and publishes it to GitHub Container Registry
 docker-compose.yml       App service + optional `turn` profile for coturn
 ```
 
